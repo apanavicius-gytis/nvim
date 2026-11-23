@@ -6,6 +6,24 @@
     vim-dadbod-ui = {
       enable = true;
     };
+    # Schema-aware completion (tables, columns, keywords) for dadbod buffers.
+    vim-dadbod-completion = {
+      enable = true;
+    };
+
+    cmp.filetype = let
+      sqlSources = {
+        sources = [
+          {name = "vim-dadbod-completion";}
+          {name = "buffer";}
+          {name = "luasnip";}
+        ];
+      };
+    in {
+      sql = sqlSources;
+      mysql = sqlSources;
+      plsql = sqlSources;
+    };
   };
 
   extraConfigLua = ''
