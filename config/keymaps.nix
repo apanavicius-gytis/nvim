@@ -49,7 +49,10 @@
       };
     }
     {
-      mode = [ "n" "t" ];
+      mode = [
+        "n"
+        "t"
+      ];
       key = "<leader>cc";
       action = "<cmd>ClaudeCode<CR>";
       options = {
@@ -58,7 +61,7 @@
     }
     {
       mode = "n";
-      key = "<leader>D";
+      key = "<leader>d";
       action = "<cmd>DBUIToggle<CR>";
       options = {
         desc = "Toggle DBUI";
