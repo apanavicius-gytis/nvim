@@ -13,6 +13,9 @@
     require("gitlab").setup({
       -- Prebuilt server from the flake; the plugin dir is read-only, so it can't build its own.
       server = { binary = "${gitlabNvim.gitlab-nvim-server}/bin/gitlab.nvim" },
+      -- Right side of the review diff is the real working-tree file (when the MR head is checked out and the tree
+      -- is clean), so LSP attaches there and gd/gr/hover/diagnostics work.
+      reviewer_settings = { diffview = { imply_local = true } },
       -- GITLAB_TOKEN if set, otherwise the gitlab.com password (a personal access token) from ~/.netrc.
       -- glab's token can't be reused: its OAuth login token is rejected by the plugin's server and expires.
       auth_provider = function()
