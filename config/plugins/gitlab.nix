@@ -13,18 +13,27 @@
     require("gitlab").setup({
       -- Prebuilt server from the flake; the plugin dir is read-only, so it can't build its own.
       server = { binary = "${gitlabNvim.gitlab-nvim-server}/bin/gitlab.nvim" },
-      -- GITLAB_TOKEN if set, otherwise a personal access token (api scope) in ~/.config/gitlab.nvim/token.
+      -- GITLAB_TOKEN if set, otherwise the gitlab.com password (a personal access token) from ~/.netrc.
       -- glab's token can't be reused: its OAuth login token is rejected by the plugin's server and expires.
       auth_provider = function()
         local token = vim.env.GITLAB_TOKEN
         if token == nil or token == "" then
-          local path = vim.fn.expand("~/.config/gitlab.nvim/token")
+          local path = vim.fn.expand("~/.netrc")
           if vim.fn.filereadable(path) == 1 then
-            token = vim.trim(table.concat(vim.fn.readfile(path), ""))
+            local words = vim.split(table.concat(vim.fn.readfile(path), " "), "%s+", { trimempty = true })
+            local in_gitlab = false
+            for i, word in ipairs(words) do
+              if word == "machine" then
+                in_gitlab = words[i + 1] == "gitlab.com"
+              elseif in_gitlab and word == "password" then
+                token = words[i + 1]
+                break
+              end
+            end
           end
         end
         if token == nil or token == "" then
-          return nil, nil, "no GitLab token: set GITLAB_TOKEN or write one to ~/.config/gitlab.nvim/token"
+          return nil, nil, "no GitLab token: set GITLAB_TOKEN or add gitlab.com to ~/.netrc"
         end
         return token, "https://gitlab.com", nil
       end,
