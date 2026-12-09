@@ -10,6 +10,11 @@
     pre-commit-hooks = {
       url = "github:cachix/pre-commit-hooks.nix";
     };
+    # GitLab MR review (harrisoncramer/gitlab.nvim); not in nixpkgs, the repo's flake builds the plugin and its Go server.
+    gitlab-nvim = {
+      url = "github:harrisoncramer/gitlab.nvim";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -44,6 +49,9 @@
           nixvim' = nixvim.legacyPackages.${system};
           nvim = nixvim'.makeNixvimWithModule {
             inherit pkgs;
+            extraSpecialArgs = {
+              gitlabNvim = inputs.gitlab-nvim.packages.${system};
+            };
             module =
               { pkgs, ... }:
               {

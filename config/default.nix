@@ -26,6 +26,7 @@
     ./plugins/hardtime.nix
     ./plugins/neotest.nix
     ./plugins/dadbod.nix
+    ./plugins/gitlab.nix
 
     ./plugins/theme.nix
 
